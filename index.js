@@ -8,6 +8,10 @@ const letter2AudioFile = new Map([
     ["k", "sounds/crash.mp3"],
     ["l", "sounds/kick-bass.mp3"],
 ]);
+/**
+ * Play a drum note
+ * @param drumLetter - the letter that corresponds to the drum note
+ */
 function playDrum(drumLetter) {
     const audioFilepath = letter2AudioFile.get(drumLetter);
     if (audioFilepath) {
@@ -15,6 +19,10 @@ function playDrum(drumLetter) {
         audioElement.play();
     }
 }
+/**
+ * Animate the drum button
+ * @param drum - the drum button
+ */
 function animateDrumButton(drum) {
     drum.classList.add("pressed");
     setTimeout(function () {
@@ -30,7 +38,7 @@ for (let i = 0; i < drums.length; i++) {
         animateDrumButton(this);
     });
 }
-// map sound-play functionality to keyboard
+// attach sound-play functionality to keyboard
 document.addEventListener("keydown", function (keyboardEvent) {
     const letter = keyboardEvent.key;
     const drum = document.querySelector(`.${letter}`);

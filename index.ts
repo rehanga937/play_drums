@@ -10,6 +10,10 @@ const letter2AudioFile = new Map([
     ["l", "sounds/kick-bass.mp3"],
 ])
 
+/**
+ * Play a drum note
+ * @param drumLetter - the letter that corresponds to the drum note
+ */
 function playDrum(drumLetter: string) {
     const audioFilepath = letter2AudioFile.get(drumLetter)
     if (audioFilepath) {
@@ -18,6 +22,10 @@ function playDrum(drumLetter: string) {
     }
 }
 
+/**
+ * Animate the drum button
+ * @param drum - the drum button
+ */
 function animateDrumButton(drum: Element) {
     drum.classList.add("pressed")
     setTimeout(function () {
